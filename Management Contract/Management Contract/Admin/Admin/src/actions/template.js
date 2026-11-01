@@ -1,59 +1,48 @@
 import api from "./api.js";
 
 export const ACTION_TYPES = {
-    CREATE: 'CREATE',
-    UPDATE: 'UPDATE',
-    DELETE: 'DELETE',
-    FETCH_ALL: 'FETCh_ALL'
-}
-export const fetchAll = (dispatch) => {
-    api.Template().fetchAll()
-        .then(res => {
+  REQUEST: "TEMPLATE_REQUEST",
+  FAILURE: "TEMPLATE_FAILURE",
+  CREATE: "CREATE",
+  UPDATE: "UPDATE",
+  DELETE: "DELETE",
+  FETCH_ALL: "FETCH_ALL"
+};
 
-            dispatch({
-                type: 'ACTION_TYPES.FETCH_ALL',
-                payload: res.data
-            })
+const errorMessage = err =>
+  (err.response && err.response.data && err.response.data.message) ||
+  "Impossible de joindre le serveur (http://localhost:4000).";
 
-        })
-        .catch(err => console.log(err))
-
-}
-
-export const create  = (data , onSuccess)=> dispatch => {
-    api.Template().create(data)
+// Lance la requête, renvoie la promesse pour que l'appelant puisse enchaîner.
+const run = (dispatch, request, onData) => {
+  dispatch({ type: ACTION_TYPES.REQUEST });
+  return request()
     .then(res => {
-        dispatch ({
-            type : ACTION_TYPES.CREATE,
-            payload :res.data 
-        })
-       onSuccess()
+      onData(res.data);
+      return res.data;
     })
-    .catch(err => console.log(err))
-}
-export const update = (id ,data , onSuccess)=> dispatch => {
-    api.Template().put(id,data)
-    .then(res => {
-        dispatch ({
-            type : ACTION_TYPES.UPDATE,
-            payload :res.data 
-        })
-        onSuccess()
-    })
-    .catch(err => console.log(err))
-}
-export const Delete = (id , onSuccess)=> dispatch => {
-    api.Template().delete(id)
-    .then(res => {
-        dispatch ({
-            type : ACTION_TYPES.DELETE,
-            payload :res.data 
-        })
-        onSuccess()
-    })
-    .catch(err => console.log(err))
-}
+    .catch(err => {
+      dispatch({ type: ACTION_TYPES.FAILURE, error: errorMessage(err) });
+      throw err;
+    });
+};
 
+export const fetchAll = () => dispatch =>
+  run(dispatch, () => api.Template().fetchAll(), data =>
+    dispatch({ type: ACTION_TYPES.FETCH_ALL, payload: data })
+  ).catch(() => {});
 
+export const create = data => dispatch =>
+  run(dispatch, () => api.Template().create(data), res =>
+    dispatch({ type: ACTION_TYPES.CREATE, payload: res })
+  );
 
+export const update = (id, data) => dispatch =>
+  run(dispatch, () => api.Template().update(id, data), res =>
+    dispatch({ type: ACTION_TYPES.UPDATE, payload: res })
+  );
 
+export const Delete = id => dispatch =>
+  run(dispatch, () => api.Template().delete(id), res =>
+    dispatch({ type: ACTION_TYPES.DELETE, payload: res })
+  );

@@ -1,38 +1,129 @@
-import React, { Component } from "react";
-import { Container, Row, Col } from "shards-react";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Container, Row, Col, Alert } from "shards-react";
 import PageTitle from "../components/common/PageTitle";
 import Editor from "../components/add-new-post/Editor";
 import SidebarActions from "../components/add-new-post/SidebarActions";
 import SidebarCategories from "../components/add-new-post/SidebarCategories";
+import * as actions from "../actions/template";
+import { DEFAULT_CATEGORIES } from "../utils/templates";
 
+const CreateTemplate = ({ location, history }) => {
+  const dispatch = useDispatch();
+  const { list, loaded, loading, error } = useSelector(state => state.Template);
 
+  const editId = new URLSearchParams(location.search).get("id");
+  const existing = editId ? list.find(t => t._id === editId) : null;
 
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+  const [category, setCategory] = useState(DEFAULT_CATEGORIES[0]);
+  const [published, setPublished] = useState(false);
+  const [extraCategories, setExtraCategories] = useState([]);
+  const [titleInvalid, setTitleInvalid] = useState(false);
 
-class CreateTemplate extends Component {
-  render() {
-    return (
-      <Container fluid className="main-content-container px-4 pb-4">
-        {/* Page Header */}
-        <Row noGutters className="page-header py-4">
-          <PageTitle sm="4" title="Create Template" subtitle="Contract" className="text-sm-left" />
-        </Row>
+  useEffect(() => {
+    if (editId && !loaded) dispatch(actions.fetchAll());
+  }, [editId, loaded, dispatch]);
 
-        <Row>
-          {/* Editor */}
-          <Col lg="9" md="12">
-            <Editor />
-          </Col>
+  // Pré-remplit le formulaire quand le template à éditer est disponible, et le vide en création.
+  useEffect(() => {
+    if (existing) {
+      setTitle(existing.title || "");
+      setContent(existing.Description || "");
+      setCategory(existing.category || DEFAULT_CATEGORIES[0]);
+      setPublished(!!existing.published);
+    } else if (!editId) {
+      setTitle("");
+      setContent("");
+      setCategory(DEFAULT_CATEGORIES[0]);
+      setPublished(false);
+    }
+    setTitleInvalid(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editId, existing && existing._id]);
 
-          {/* Sidebar Widgets */}
-          <Col lg="3" md="12">
-            <SidebarActions />
-            <SidebarCategories />
-          </Col>
-        </Row>
-      </Container>
-    );
-  }
-}
+  const categories = Array.from(
+    new Set([...DEFAULT_CATEGORIES, ...extraCategories, category].filter(Boolean))
+  );
+
+  const submit = publish => {
+    if (!title.trim()) {
+      setTitleInvalid(true);
+      return;
+    }
+    setTitleInvalid(false);
+    const payload = {
+      title: title.trim(),
+      Description: content,
+      category,
+      published: publish ? true : published
+    };
+    const request = editId
+      ? actions.update(editId, payload)
+      : actions.create(payload);
+    dispatch(request)
+      .then(() => history.push("/admin/ManagerTemplate"))
+      .catch(() => {});
+  };
+
+  return (
+    <Container fluid className="main-content-container px-4 pb-4">
+      <Row noGutters className="page-header py-4">
+        <PageTitle
+          sm="6"
+          title={editId ? "Edit Template" : "Create Template"}
+          subtitle="Contract"
+          className="text-sm-left"
+        />
+      </Row>
+
+      {error && (
+        <Alert theme="danger" className="mb-3">
+          {error}
+        </Alert>
+      )}
+      {editId && loaded && !existing && (
+        <Alert theme="warning" className="mb-3">
+          This template no longer exists.
+        </Alert>
+      )}
+
+      <Row>
+        <Col lg="9" md="12">
+          <Editor
+            title={title}
+            content={content}
+            invalid={titleInvalid}
+            onTitleChange={value => {
+              setTitle(value);
+              if (value.trim()) setTitleInvalid(false);
+            }}
+            onContentChange={setContent}
+          />
+        </Col>
+
+        <Col lg="3" md="12">
+          <SidebarActions
+            busy={loading}
+            published={published}
+            isEdit={!!editId}
+            onSave={() => submit(false)}
+            onPublish={() => submit(true)}
+          />
+          <SidebarCategories
+            categories={categories}
+            selected={category}
+            onSelect={setCategory}
+            onAdd={name => {
+              setExtraCategories(prev => (prev.includes(name) ? prev : [...prev, name]));
+              setCategory(name);
+            }}
+          />
+        </Col>
+      </Row>
+    </Container>
+  );
+};
 
 export default CreateTemplate;
-

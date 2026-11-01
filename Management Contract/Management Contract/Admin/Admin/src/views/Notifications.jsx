@@ -1,17 +1,14 @@
+import React from "react";
+import { Container, Row } from "shards-react";
+import PageTitle from "../components/common/PageTitle";
 
-import React, { Component } from "react";
-import { Grid, Row, Col, Alert } from "react-bootstrap";
-//import App from "./App";
-
-
-class Notifications extends Component {
-  render() {
-    return (
-      <div className="content">
-      
-      </div>
-    );
-  }
-}
+const Notifications = () => (
+  <Container fluid className="main-content-container px-4">
+    <Row noGutters className="page-header py-4">
+      <PageTitle sm="6" title="Notifications" subtitle="Inbox" className="text-sm-left" />
+    </Row>
+    <p className="text-muted">No notifications.</p>
+  </Container>
+);
 
 export default Notifications;

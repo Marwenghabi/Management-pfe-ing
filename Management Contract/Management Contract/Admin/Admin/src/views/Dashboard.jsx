@@ -1,72 +1,81 @@
-import React, { Component } from "react";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+import { Container, Row, Col, Card, CardBody, CardHeader, Badge, Button } from "shards-react";
+import PageTitle from "../components/common/PageTitle";
+import TemplateState from "../components/common/TemplateState";
+import * as actions from "../actions/template";
+import { formatDate } from "../utils/templates";
 
+const Stat = ({ label, value, theme }) => (
+  <Col lg="4" sm="6" className="mb-4">
+    <Card small className="stats-card">
+      <CardBody className="text-center py-4">
+        <span className="text-uppercase text-muted d-block mb-1" style={{ fontSize: 12 }}>
+          {label}
+        </span>
+        <h2 className={`m-0 text-${theme}`}>{value}</h2>
+      </CardBody>
+    </Card>
+  </Col>
+);
 
-import image from "assets/img/logo.png";
-import { Editor } from "react-draft-wysiwyg"
-import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
+const Dashboard = () => {
+  const dispatch = useDispatch();
+  const { list, loading, loaded, error } = useSelector(state => state.Template);
 
-import {
-  EditorState,
-  RichUtils,
-  convertToRaw,
-  convertFromRaw
-} from 'draft-js';
-function uploadImageCallBack(file) {
-  return new Promise(
-    (resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', 'https://api.imgur.com/3/image');
-      xhr.setRequestHeader('Authorization', 'Client-ID XXXXX');
-      const data = new FormData();
-      data.append('image', file);
-      xhr.send(data);
-      xhr.addEventListener('load', () => {
-        const response = JSON.parse(xhr.responseText);
-        resolve(response);
-      });
-      xhr.addEventListener('error', () => {
-        const error = JSON.parse(xhr.responseText);
-        reject(error);
-      });
-    }
+  useEffect(() => {
+    dispatch(actions.fetchAll());
+  }, [dispatch]);
+
+  const published = list.filter(t => t.published).length;
+  const recent = list.slice(0, 5);
+
+  return (
+    <Container fluid className="main-content-container px-4 pb-4">
+      <Row noGutters className="page-header py-4">
+        <PageTitle sm="6" title="Dashboard" subtitle="Overview" className="text-sm-left" />
+        <div className="ml-auto d-flex align-items-center">
+          <Button theme="accent" tag={Link} to="/admin/CreateTemplate">
+            + New template
+          </Button>
+        </div>
+      </Row>
+
+      <Row>
+        <Stat label="Templates" value={list.length} theme="primary" />
+        <Stat label="Published" value={published} theme="success" />
+        <Stat label="Drafts" value={list.length - published} theme="warning" />
+      </Row>
+
+      <Card small className="mb-4">
+        <CardHeader className="border-bottom">
+          <h6 className="m-0">Recent templates</h6>
+        </CardHeader>
+        <CardBody>
+          <TemplateState
+            loading={loading && !loaded}
+            error={error}
+            empty={recent.length === 0}
+            onRetry={() => dispatch(actions.fetchAll())}
+            emptyText="No templates yet."
+          >
+            <ul className="list-unstyled m-0">
+              {recent.map(t => (
+                <li key={t._id} className="d-flex align-items-center py-2 border-bottom">
+                  <Link to={`/admin/CreateTemplate?id=${t._id}`}>{t.title}</Link>
+                  <Badge theme={t.published ? "success" : "warning"} className="ml-3">
+                    {t.published ? "Published" : "Draft"}
+                  </Badge>
+                  <small className="text-muted ml-auto">{formatDate(t.createdAt)}</small>
+                </li>
+              ))}
+            </ul>
+          </TemplateState>
+        </CardBody>
+      </Card>
+    </Container>
   );
-}
-class Dashboard extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      editorState: EditorState.createEmpty(),
-    };
-  }
-
-  onEditorStateChange: Function = (editorState) => {
-    this.setState({
-      editorState,
-    });
-  };
-
-  render() {
-  const { editorState } = this.state;
-   return (
-      <div>
-        <li>
-        <div>
-            <h2 >Create Template</h2>
-
-          </div>
-      <Editor
-        initialEditorState={editorState}
-        wrapperClassName="demo-wrapper"
-        editorClassName="demo-editor"
-        onEditorStateChange={this.onEditorStateChange}
-      />
-      </li>
-      <button>Save</button>
-      </div>
-    );
-   
-  }
-}
-
+};
 
 export default Dashboard;

@@ -1,6 +1,5 @@
- 
-import React, { Component } from "react";
-import { Route, Switch } from "react-router-dom";
+import React, { Component, createRef } from "react";
+import { Route, Switch, Redirect } from "react-router-dom";
 import NotificationSystem from "react-notification-system";
 
 import AdminNavbar from "components/Navbars/AdminNavbar";
@@ -14,44 +13,29 @@ class Admin extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      _notificationSystem: null,
       image: image,
       color: "#F5FFFA",
-      hasImage: true,
-      fixedClasses: "dropdown show-dropdown open"
+      hasImage: true
     };
+    this.notificationSystem = createRef();
+    this.mainPanel = createRef();
   }
+
   handleNotificationClick = position => {
-    var color = Math.floor(Math.random() * 4 + 1);
-    var level;
-    switch (color) {
-      case 1:
-        level = "success";
-        break;
-      case 2:
-        level = "warning";
-        break;
-      case 3:
-        level = "error";
-        break;
-      case 4:
-        level = "info";
-        break;
-      default:
-        break;
-    }
-    this.state._notificationSystem.addNotification({
+    if (!this.notificationSystem.current) return;
+    this.notificationSystem.current.addNotification({
       title: <span data-notify="icon" className="pe-7s-gift" />,
       message: (
         <div>
-          Welcome to <b>Managment contract</b> - Admin Part
+          Welcome to <b>Management Contract</b> - Admin Part
         </div>
       ),
-      level: level,
+      level: "success",
       position: position,
       autoDismiss: 15
     });
   };
+
   getRoutes = routes => {
     return routes.map((prop, key) => {
       if (prop.layout === "/admin") {
@@ -67,101 +51,58 @@ class Admin extends Component {
             key={key}
           />
         );
-      } else {
-        return null;
       }
+      return null;
     });
   };
-  getBrandText = path => {
-    for (let i = 0; i < routes.length; i++) {
-      if (
-        this.props.location.pathname.indexOf(
-          routes[i].layout + routes[i].path
-        ) !== -1
-      ) {
-        return routes[i].name;
-      }
-    }
-    return "Brand";
+
+  getBrandText = () => {
+    const pathname = this.props.location.pathname.toLowerCase();
+    const current = routes.find(
+      route => pathname.indexOf((route.layout + route.path).toLowerCase()) !== -1
+    );
+    return current ? current.name : "Management Contract";
   };
-  handleImageClick = image => {
-    this.setState({ image: image });
-  };
-  handleColorClick = color => {
-    this.setState({ color: color });
-  };
-  handleHasImage = hasImage => {
-    this.setState({ hasImage: hasImage });
-  };
-  handleFixedClick = () => {
-    if (this.state.fixedClasses === "dropdown") {
-      this.setState({ fixedClasses: "dropdown show-dropdown open" });
-    } else {
-      this.setState({ fixedClasses: "dropdown" });
-    }
-  };
+
   componentDidMount() {
-    this.setState({ _notificationSystem: this.refs.notificationSystem });
-    var _notificationSystem = this.refs.notificationSystem;
-    var color = Math.floor(Math.random() * 4 + 1);
-    var level;
-    switch (color) {
-      case 1:
-        level = "success";
-        break;
-      case 2:
-        level = "warning";
-        break;
-      case 3:
-        level = "error";
-        break;
-      case 4:
-        level = "info";
-        break;
-      default:
-        break;
-    }
-    _notificationSystem.addNotification({
-      title: <span data-notify="icon" className="pe-7s-gift" />,
-      message: (
-        <div>
-          Welcome to <b>Admin part </b> 
-        </div>
-      ),
-      level: level,
-      position: "tr",
-      autoDismiss: 15
-    });
+    this.handleNotificationClick("tr");
   }
-  componentDidUpdate(e) {
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.location.pathname === this.props.location.pathname) return;
+    const overlay = document.getElementById("bodyClick");
     if (
       window.innerWidth < 993 &&
-      e.history.location.pathname !== e.location.pathname &&
-      document.documentElement.className.indexOf("nav-open") !== -1
+      document.documentElement.classList.contains("nav-open")
     ) {
-      document.documentElement.classList.toggle("nav-open");
+      document.documentElement.classList.remove("nav-open");
+      if (overlay && overlay.parentElement) overlay.parentElement.removeChild(overlay);
     }
-    if (e.history.action === "PUSH") {
+    if (this.props.history.action === "PUSH") {
       document.documentElement.scrollTop = 0;
-      document.scrollingElement.scrollTop = 0;
-      this.refs.mainPanel.scrollTop = 0;
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      if (this.mainPanel.current) this.mainPanel.current.scrollTop = 0;
     }
   }
+
   render() {
     return (
       <div className="wrapper">
-        <NotificationSystem ref="notificationSystem" style={style} />
-        <Sidebar {...this.props} routes={routes} image={this.state.image}
-        color={this.state.color}
-        hasImage={this.state.hasImage}/>
-        <div id="main-panel" className="main-panel" ref="mainPanel">
-          <AdminNavbar
-            {...this.props}
-            brandText={this.getBrandText(this.props.location.pathname)}
-          />
-          <Switch>{this.getRoutes(routes)}</Switch>
+        <NotificationSystem ref={this.notificationSystem} style={style} />
+        <Sidebar
+          {...this.props}
+          routes={routes}
+          image={this.state.image}
+          color={this.state.color}
+          hasImage={this.state.hasImage}
+        />
+        <div id="main-panel" className="main-panel" ref={this.mainPanel}>
+          <AdminNavbar {...this.props} brandText={this.getBrandText()} />
+          <Switch>
+            {this.getRoutes(routes)}
+            <Redirect to="/admin/dashboard" />
+          </Switch>
           <Footer />
-         
         </div>
       </div>
     );

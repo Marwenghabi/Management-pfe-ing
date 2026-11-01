@@ -1,0 +1,9 @@
+/* Ajouts d'interface : cartes de templates, états, navbar */
+.template-card { transition: box-shadow .2s, transform .2s; }
+.template-card:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, .12); transform: translateY(-2px); }
+.template-card .card-text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.template-card__actions .btn { white-space: nowrap; }
+.stats-card h2 { font-weight: 600; }
+.navbar-brand-text { font-weight: 600; font-size: 18px; }
+.page-header .btn { white-space: nowrap; }
+.table td, .table th { vertical-align: middle; }

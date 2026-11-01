@@ -24,7 +24,7 @@ const AdminAccountDetails = ({ title }) => (
       <ListGroupItem className="p-3">
         <Row>
           <Col>
-            <Form>
+            <Form onSubmit={e => e.preventDefault()}>
               <Row form>
                 {/* First Name */}
                 <Col md="6" className="form-group">
@@ -32,8 +32,7 @@ const AdminAccountDetails = ({ title }) => (
                   <FormInput
                     id="feFirstName"
                     placeholder="First Name"
-                    value="Marwen"
-                    onChange={() => {}}
+                    defaultValue="Marwen"
                   />
                 </Col>
                 {/* Last Name */}
@@ -42,8 +41,7 @@ const AdminAccountDetails = ({ title }) => (
                   <FormInput
                     id="feLastName"
                     placeholder="Last Name"
-                    value="Ghabi"
-                    onChange={() => {}}
+                    defaultValue="Ghabi"
                   />
                 </Col>
               </Row>
@@ -55,8 +53,7 @@ const AdminAccountDetails = ({ title }) => (
                     type="email"
                     id="feEmail"
                     placeholder="Email Address"
-                    value="marwenghabi@gmail.com"
-                    onChange={() => {}}
+                    defaultValue="marwenghabi@gmail.com"
                     autoComplete="email"
                   />
                 </Col>
@@ -66,10 +63,8 @@ const AdminAccountDetails = ({ title }) => (
                   <FormInput
                     type="password"
                     id="fePassword"
-                    placeholder="Password"
-                    value="12345678"
-                    onChange={() => {}}
-                    autoComplete="current-password"
+                    placeholder="New password"
+                    autoComplete="new-password"
                   />
                 </Col>
               </Row>
@@ -78,8 +73,7 @@ const AdminAccountDetails = ({ title }) => (
                 <FormInput
                   id="feAddress"
                   placeholder="Address"
-                  value="sousse"
-                  onChange={() => {}}
+                  defaultValue="sousse"
                 />
               </FormGroup>
               <Row form>
@@ -89,7 +83,6 @@ const AdminAccountDetails = ({ title }) => (
                   <FormInput
                     id="feCity"
                     placeholder="City"
-                    onChange={() => {}}
                   />
                 </Col>
                 {/* State */}
@@ -106,7 +99,6 @@ const AdminAccountDetails = ({ title }) => (
                   <FormInput
                     id="feZipCode"
                     placeholder="Zip"
-                    onChange={() => {}}
                   />
                 </Col>
               </Row>
@@ -117,7 +109,7 @@ const AdminAccountDetails = ({ title }) => (
                   <FormTextarea id="feDescription" rows="5" />
                 </Col>
               </Row>
-              <Button theme="accent">Update Account</Button>
+              <Button theme="accent" type="submit">Update Account</Button>
             </Form>
           </Col>
         </Row>

@@ -1,9 +1,11 @@
-const mongoose =require('mongoose')
+const mongoose = require('mongoose')
 
-var Template =mongoose.model('Template',
-{
+const templateSchema = new mongoose.Schema({
+    title: { type: String, required: true, trim: true },
+    Description: { type: String, default: '' },
+    category: { type: String, default: 'General', trim: true },
+    published: { type: Boolean, default: false }
+}, { timestamps: true })
 
-    title:{type:String},
-    Description :{type:String},
-},'Template')
-module.exports={ Template}
+const Template = mongoose.model('Template', templateSchema, 'Template')
+module.exports = { Template }

@@ -14,14 +14,21 @@ class Sidebar extends Component {
     };
   }
   activeRoute(routeName) {
-    return this.props.location.pathname.indexOf(routeName) > -1 ? "active" : "";
+    return this.props.location.pathname
+      .toLowerCase()
+      .indexOf(routeName.toLowerCase()) > -1
+      ? "active"
+      : "";
   }
-  updateDimensions() {
+  updateDimensions = () => {
     this.setState({ width: window.innerWidth });
-  }
+  };
   componentDidMount() {
     this.updateDimensions();
-    window.addEventListener("resize", this.updateDimensions.bind(this));
+    window.addEventListener("resize", this.updateDimensions);
+  }
+  componentWillUnmount() {
+    window.removeEventListener("resize", this.updateDimensions);
   }
   render() {
     const sidebarBackground = {
@@ -40,20 +47,14 @@ class Sidebar extends Component {
             null
           )}
         <div className="logo">
-          <a
-            href=""
-            className="simple-text logo-mini"
-          >
+          <NavLink to="/admin/dashboard" className="simple-text logo-mini">
             <div className="logo-img">
               <img src={logo} alt="logo_image" />
             </div>
-          </a>
-          <a
-            
-            className="simple-text logo-normal"
-          >
+          </NavLink>
+          <NavLink to="/admin/dashboard" className="simple-text logo-normal">
             Admin
-          </a>
+          </NavLink>
         </div>
         <div className="sidebar-wrapper">
           <ul className="nav">
@@ -62,11 +63,7 @@ class Sidebar extends Component {
               if (!prop.redirect)
                 return (
                   <li
-                    className={
-                      prop.upgrade
-                        ? "active"
-                        : this.activeRoute(prop.layout + prop.path)
-                    }
+                    className={this.activeRoute(prop.layout + prop.path)}
                     key={key}
                   >
                     <NavLink
