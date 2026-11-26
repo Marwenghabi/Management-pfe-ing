@@ -1,0 +1,20 @@
+// Main footer
+
+.main-footer {
+  height: $main-footer-height;
+
+ 
+
+  @include media-breakpoint-down(sm) {
+    display: block !important;
+    height: auto;
+
+    .nav {
+      width: 100%;
+      display: block;
+      border-bottom: 1px solid $border-color;
+      padding-bottom: $spacer / 2;
+    }
+
+  }
+}
