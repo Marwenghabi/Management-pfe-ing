@@ -1,0 +1,86 @@
+/* Thème commun (design + responsive) des 3 applications : client, fournisseur, legal */
+:root {
+  --accent: #0d6efd;
+  --accent-dark: #0a58ca;
+  --accent-soft: #e7f0ff;
+  --bg: #f4f6fb;
+  --text: #1f2a44;
+  --muted: #6b7694;
+  --radius: 12px;
+  --shadow: 0 2px 6px rgba(31, 42, 68, 0.06), 0 8px 24px rgba(31, 42, 68, 0.06);
+}
+[data-role="fournisseur"] { --accent: #12a38a; --accent-dark: #0c7f6b; --accent-soft: #e2f6f2; }
+[data-role="legal"] { --accent: #7048e8; --accent-dark: #5a35c4; --accent-soft: #eee9fd; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 1px; box-shadow: 0 0 0 2px var(--accent); }
+
+/* Cartes */
+.card { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.card-header { background: #fff; border-bottom: 1px solid #edf0f7; }
+.card-header h3, .card-header h6 { font-weight: 600; margin: 0; }
+
+/* Titres de page */
+.page-header { margin-bottom: 0.25rem; }
+.page-title { font-weight: 700; color: var(--text); }
+.page-subtitle { color: var(--accent) !important; letter-spacing: 0.08em; font-weight: 600; }
+
+/* Barre latérale */
+.main-sidebar { box-shadow: var(--shadow); }
+.main-sidebar .nav .nav-link { border-radius: 8px; margin: 2px 10px; padding: 0.7rem 1rem; transition: background 0.2s, color 0.2s; }
+.main-sidebar .nav .nav-link:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.main-sidebar .nav .nav-link.active { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+.main-sidebar .nav .nav-link.active i { color: var(--accent); }
+.main-navbar { box-shadow: 0 1px 0 #edf0f7; }
+
+/* Boutons */
+.btn { border-radius: 8px; font-weight: 600; transition: transform 0.1s, box-shadow 0.2s, background 0.2s; }
+.btn:active { transform: translateY(1px); }
+.btn-success, .btn-cyan, .btn-accent { background-color: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-success:hover, .btn-cyan:hover, .btn-accent:hover { background-color: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.btn-outline-accent { color: var(--accent); border-color: var(--accent); }
+.btn-outline-accent:hover { background: var(--accent); color: #fff; }
+
+/* Formulaires */
+.form-control, .custom-select { border-radius: 8px; border-color: #dde2ef; min-height: 42px; }
+.form-control:focus, .custom-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+label { font-weight: 600; color: var(--text); }
+
+/* Badges de statut */
+.badge { border-radius: 999px; padding: 0.4em 0.85em; font-weight: 600; letter-spacing: 0.01em; }
+
+/* Table de contrats */
+.table-responsive-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.contracts-table th { text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+.contracts-table td { vertical-align: middle; }
+.contracts-table tbody tr { transition: background 0.15s; }
+.contracts-table tbody tr:hover { background: #f8faff; }
+.contracts-table .actions .btn { margin: 2px 4px 2px 0; }
+
+/* Tablette */
+@media (max-width: 991.98px) {
+  .main-content-container { padding-left: 1rem !important; padding-right: 1rem !important; }
+}
+
+/* Téléphone : les lignes de la table deviennent des cartes empilées */
+@media (max-width: 575.98px) {
+  .page-header { padding-top: 1rem !important; padding-bottom: 0.5rem !important; }
+  .page-title { font-size: 1.5rem; }
+  .btn { min-height: 44px; }
+  .contracts-table thead { display: none; }
+  .contracts-table, .contracts-table tbody, .contracts-table tr, .contracts-table td { display: block; width: 100%; }
+  .contracts-table tr { padding: 0.9rem 1rem; border-bottom: 1px solid #edf0f7; }
+  .contracts-table td { border: 0; padding: 0.2rem 0; display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+  .contracts-table td::before { content: attr(data-label); color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; text-align: left; flex-shrink: 0; padding-top: 0.2rem; }
+  .contracts-table td.actions { justify-content: flex-end; flex-wrap: wrap; padding-top: 0.6rem; }
+  .contracts-table td.actions:empty { display: none; }
+  .contracts-table td.empty { justify-content: center; text-align: center; }
+  .contracts-table td.empty::before { content: none; }
+  .btn-group-stack .btn { width: 100%; margin-bottom: 0.5rem; }
+}

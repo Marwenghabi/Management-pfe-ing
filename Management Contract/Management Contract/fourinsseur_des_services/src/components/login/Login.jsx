@@ -34,7 +34,7 @@ class Login extends React.Component {
   render() {
     const { username, password, mode, error, loading } = this.state;
     return (
-      <form className="base-container" ref={this.props.containerRef} onSubmit={this.submit}>
+      <form className="base-container" onSubmit={this.submit}>
         <div className="header">{mode === "login" ? "Login" : "Register"} Service provider</div>
         <div className="content">
           <div className="image">
@@ -53,7 +53,7 @@ class Login extends React.Component {
           </div>
         </div>
         <div className="footer">
-          <Button type="submit" className="btn-success" disabled={loading}>
+          <Button type="submit" theme="success" disabled={loading}>
             {loading ? "..." : mode === "login" ? "Login" : "Create account"}
           </Button>
           {CAN_REGISTER && (

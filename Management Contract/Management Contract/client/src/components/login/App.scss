@@ -1,123 +1,67 @@
-@import url("https://fonts.googleapis.com/css?family=Open+Sans&display=swap");
-
-.App {
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: "Open Sans", sans-serif;
-}
-
-.App-logo {
-  animation: App-logo-spin infinite 20s linear;
-  height: 40vmin;
-  pointer-events: none;
-}
-
-.App-header {
-  background-color: #282c34;
+// Page de connexion : carte centrée, adaptée de 320 px à grand écran
+.auth-page {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #ffffff 60%, var(--bg) 100%);
 }
-
-.App-link {
-  color: #61dafb;
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(31, 42, 68, 0.12);
+  padding: 2rem 1.75rem;
+  border-top: 5px solid var(--accent);
 }
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-//Login Main Container
-.login {
-  width: 27em;
-  height: 40em;
-  //min-height: 44em;
+.base-container {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 5px;
-  position: relative;
-  z-index: 99;
-  .container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #fff;
-    box-shadow: 0px 0px 12px 2px rgba(15, 15, 15, 0.2);
-    border-radius: 4px;
-    position: relative;
-    z-index: 99;
-    width: 100%;
-    height: 100%;
-    z-index: 99;
-    padding: 17px 10px;
-    //transition: transform 200ms ease-in-out;
+  flex-direction: column;
+  align-items: stretch;
+  .header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text);
   }
-  .right-side {
+  .content .image {
+    width: 60%;
+    max-width: 200px;
+    margin: 1rem auto 0.5rem;
+    img { width: 100%; height: auto; }
+  }
+  .form {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    height: 90%;
-    background-color: rgba(37, 109, 15, 0.651) ;
-    width: 100%;
-    position: absolute;
-    right: -34%;
-    border-radius: 6px;
-    z-index: 1;
-    transition: all 400ms ease-in-out;
-    cursor: pointer;
-    box-shadow: 0px 0px 12px 2px rgba(15, 15, 15, 0.281);
-
-    &.right {
-      right: -40%;
-      align-items: flex-end;
-      &:hover {
-        right: -45%;
-      }
+    gap: 1rem;
+    margin-top: 1rem;
+    .form-group { margin: 0; display: flex; flex-direction: column; }
+    label { font-size: 0.9rem; margin-bottom: 0.3rem; }
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 0.9rem;
+      font-size: 16px; // évite le zoom automatique sur iOS
+      background: #f3f5fb;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      &:hover { background: #fff; border-color: #dde2ef; }
+      &:focus { outline: none; background: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     }
-    &.left {
-      right: 40%;
-      align-items: flex-start;
-      &:hover {
-        right: 45%;
-      }
-    }
-
-    .text {
-      font-size: 21px;
-      font-weight: 500;
-      color: #fff;
-      margin-right: 3em;
-      margin-left: 3em;
-    }
+  }
+  .footer {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    .btn { width: 100%; min-height: 46px; }
+    .btn-link { color: var(--accent); font-weight: 500; }
   }
 }
-
-//Button
-.btn {
-  font-size: 21px;
-  padding: 5px 20px;
-  border: 0;
-  background-color: #008080;
-  color: #fff;
-  border-radius: 3px;
-  transition: all 250ms ease-in-out;
-  cursor: pointer;
-  &:hover {
-    background-color: #FF5733;
-  }
-  &:focus {
-    outline: none;
-  }
+@media (max-width: 380px) {
+  .auth-card { padding: 1.5rem 1.15rem; }
 }

@@ -1,5 +1,6 @@
 import React from "react";
-import { NavItem, NavLink, Badge, Collapse, DropdownItem } from "shards-react";
+import { Link } from "react-router-dom";
+import { NavItem, NavLink, Collapse, DropdownItem } from "shards-react";
 
 export default class Notifications extends React.Component {
   constructor(props) {
@@ -27,44 +28,16 @@ export default class Notifications extends React.Component {
         >
           <div className="nav-link-icon__wrapper">
             <i className="material-icons">&#xE7F4;</i>
-            <Badge pill theme="danger">
-              2
-            </Badge>
           </div>
         </NavLink>
         <Collapse
           open={this.state.visible}
           className="dropdown-menu dropdown-menu-small"
         >
-          <DropdownItem>
-            <div className="notification__icon-wrapper">
-              <div className="notification__icon">
-                <i className="material-icons">&#xE6E1;</i>
-              </div>
-            </div>
-            <div className="notification__content">
-              <span className="notification__category">Template</span>
-              <p>
-                <button>Accepte</button>
-                <button>Rejete</button>
-                <span className="text-success text-semibold"></span> the Template
-              </p>
-            </div>
+          <DropdownItem className="text-center text-muted">
+            No new notifications
           </DropdownItem>
-          <DropdownItem>
-            <div className="notification__icon-wrapper">
-              <div className="notification__icon">
-                <i className="material-icons">&#xE8D1;</i>
-              </div>
-            </div>
-            <div className="notification__content">
-              <span className="notification__category">Contract</span>
-              <p>
-               
-              </p>
-            </div>
-          </DropdownItem>
-          <DropdownItem className="notification__all text-center">
+          <DropdownItem tag={Link} to="/Notification" className="notification__all text-center">
             View all Notifications
           </DropdownItem>
         </Collapse>

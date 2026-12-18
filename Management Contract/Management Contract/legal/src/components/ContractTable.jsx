@@ -58,7 +58,7 @@ export default class ContractTable extends React.Component {
     return (
       <Container fluid className="main-content-container px-4">
         <Row noGutters className="page-header py-4">
-          <PageTitle sm="4" title={this.props.title} subtitle={this.props.subtitle} className="text-sm-left" />
+          <PageTitle sm="12" title={this.props.title} subtitle={this.props.subtitle} className="text-sm-left" />
         </Row>
         <Row>
           <Col>
@@ -68,7 +68,8 @@ export default class ContractTable extends React.Component {
               </CardHeader>
               <CardBody className="p-0 pb-3">
                 {error && <div className="text-danger p-3" role="alert">{error}</div>}
-                <table className="table mb-0">
+                <div className="table-responsive-wrap">
+                <table className="table mb-0 contracts-table">
                   <thead className="bg-light">
                     <tr>
                       <th className="border-0">Title</th>
@@ -79,15 +80,15 @@ export default class ContractTable extends React.Component {
                     </tr>
                   </thead>
                   <tbody>
-                    {loading && <tr><td colSpan="5">Loading...</td></tr>}
-                    {!loading && contracts.length === 0 && <tr><td colSpan="5">No contract yet.</td></tr>}
+                    {loading && <tr><td colSpan="5" className="empty">Loading...</td></tr>}
+                    {!loading && contracts.length === 0 && <tr><td colSpan="5" className="empty">No contract yet.</td></tr>}
                     {contracts.map(c => (
                       <tr key={c._id}>
-                        <td>{c.title}</td>
-                        <td>{c.client && c.client.username}</td>
-                        <td>{c.provider ? c.provider.username : "-"}</td>
-                        <td><Badge theme={THEMES[c.status]}>{LABELS[c.status] || c.status}</Badge></td>
-                        <td>
+                        <td data-label="Title"><strong>{c.title}</strong></td>
+                        <td data-label="Client">{c.client && c.client.username}</td>
+                        <td data-label="Provider">{c.provider ? c.provider.username : "-"}</td>
+                        <td data-label="Status"><Badge theme={THEMES[c.status]}>{LABELS[c.status] || c.status}</Badge></td>
+                        <td className="actions">
                           {actionsFor(role, c.status).map(([action, label, theme]) => (
                             <Button key={action} size="sm" outline theme={theme} className="mr-1" onClick={() => this.run(c, action)}>
                               {label}
@@ -98,6 +99,7 @@ export default class ContractTable extends React.Component {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </CardBody>
             </Card>
           </Col>
