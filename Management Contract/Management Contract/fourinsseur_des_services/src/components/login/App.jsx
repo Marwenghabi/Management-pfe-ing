@@ -37,10 +37,10 @@ class App extends React.Component {
         <div className="login">
           <div className="container" ref={ref => (this.container = ref)}>
             {isLogginActive && (
-              <Login containerRef={ref => (this.current = ref)} />
+              <Login {...this.props} containerRef={ref => (this.current = ref)} />
             )}
             {!isLogginActive && (
-              <Login containerRef={ref => (this.current = ref)} />
+              <Login {...this.props} containerRef={ref => (this.current = ref)} />
             )}
           </div>
           <RightSide
