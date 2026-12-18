@@ -9,6 +9,7 @@ import "./assets/sass/Management-contract.scss?v=1.3.0";
 import "./assets/css/demo.css";
 import "./assets/css/pe-icon-7-stroke.css";
 import "./styles/shards-dashboards.1.1.0.min.css";
+import "./assets/css/utilities.css";
 import "./assets/css/app.css";
 import AdminLayout from "layouts/Admin.jsx";
 import Login from "views/Login.jsx";

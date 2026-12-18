@@ -26,9 +26,9 @@ const Contracts = () => {
       <Row noGutters className="page-header py-4">
         <PageTitle sm="12" title={t("contracts.title")} subtitle={t("contracts.subtitle")} className="text-sm-left" />
       </Row>
-      <Row>
+      <Row className="stat-row">
         {["pending_provider", "pending_legal", "signed", "disputed"].map(s => (
-          <Col md="3" xs="6" className="mb-4" key={s}>
+          <Col md="3" sm="6" className="mb-4 stat-col col-xs-6" key={s}>
             <Card small className="stats-card">
               <CardBody className="text-center py-3">
                 <span className="text-uppercase text-muted d-block" style={{ fontSize: 12 }}>{t("status." + s)}</span>

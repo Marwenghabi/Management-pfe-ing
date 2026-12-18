@@ -88,3 +88,63 @@
 /* Badges lisibles en mode sombre */
 [data-theme="dark"] .badge-dark, [data-theme="dark"] .badge-secondary { background-color: #46527a; color: #fff; }
 [data-theme="dark"] .badge-warning { color: #1f2a44; }
+
+/* ===== Correctifs de mise en page (Admin) ===== */
+/* Le panneau principal occupe toute la hauteur : le pied de page reste en bas */
+#main-panel { background: var(--bg) !important; min-height: 100vh; display: flex; flex-direction: column; }
+#main-panel > .main-content-container { flex: 1 0 auto; width: 100%; }
+#main-panel .footer { margin-top: auto; }
+
+/* En-tête de page : titre à gauche, action à droite (Bootstrap 3 ne connaît pas text-md-left / ml-auto) */
+.page-header { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 20px !important; padding: 0 0 12px !important; border-bottom: 1px solid var(--border); }
+.page-header::before, .page-header::after { display: none !important; }
+.page-header > [class*="col-"] { float: none; width: auto; flex: 1 1 auto; padding: 0 !important; text-align: left !important; }
+.page-header .page-title { text-align: left; margin: 0; }
+.page-header .page-subtitle { display: block; text-align: left; }
+.page-header > div:not([class*="col-"]) { flex: 0 0 auto; margin-left: auto; }
+
+/* Liste des modèles récents */
+.recent-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.recent-item:last-child { border-bottom: 0; }
+.recent-item__date { margin-left: auto; }
+
+/* Cartes de statistiques */
+.stats-card { transition: transform .15s, box-shadow .2s; }
+.stats-card:hover { transform: translateY(-2px); }
+
+/* Tablette */
+@media (max-width: 991px) {
+  .main-content-container { padding-left: 15px; padding-right: 15px; }
+}
+
+/* Téléphone */
+@media (max-width: 575.98px) {
+  .page-header { margin: 16px 0 14px !important; }
+  .page-header > div:not([class*="col-"]) { width: 100%; margin-left: 0; }
+  .page-header .btn { width: 100%; margin-top: 0 !important; }
+  .page-header .page-title { font-size: 1.6rem; }
+  .stat-col { padding-left: 5px; padding-right: 5px; }
+  .stat-col .stats-card .card-body { padding: 12px 4px !important; }
+  .stat-col .stats-card span { font-size: 10px !important; letter-spacing: .02em; }
+  .stat-col .stats-card h2 { font-size: 1.7rem; margin: 2px 0 0; }
+  .recent-item__date { margin-left: 0; width: 100%; }
+}
+@media (max-width: 575.98px) {
+  .stat-row { margin-left: -5px; margin-right: -5px; }
+}
+
+/* Cartes de statistiques de même hauteur */
+.stat-row { display: flex; flex-wrap: wrap; }
+.stat-row::before, .stat-row::after { display: none; }
+.stat-col { display: flex; float: none; }
+.stat-col > .card { width: 100%; margin-bottom: 0; }
+.stat-col .card-body { display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 575.98px) {
+  .stat-col .stats-card span { white-space: normal; line-height: 1.25; }
+}
+
+/* Sélecteur de langue/thème dans le menu latéral (fond sombre) */
+.sidebar .prefs__btn { color: #d5dbea; }
+.sidebar .prefs__btn:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.sidebar .prefs__btn.is-active { background: var(--accent); color: #fff; }
+.sidebar .prefs__lang, .sidebar .prefs__theme { border-color: rgba(255, 255, 255, .35); }

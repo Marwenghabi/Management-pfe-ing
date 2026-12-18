@@ -9,7 +9,7 @@ import { formatDate } from "../utils/templates";
 import { t } from "../i18n";
 
 const Stat = ({ label, value, theme }) => (
-  <Col md="4" sm="6" className="mb-4">
+  <Col md="4" sm="4" className="mb-4 stat-col col-xs-4">
     <Card small className="stats-card">
       <CardBody className="text-center py-4">
         <span className="text-uppercase text-muted d-block mb-1" style={{ fontSize: 12 }}>
@@ -43,7 +43,7 @@ const Dashboard = () => {
         </div>
       </Row>
 
-      <Row>
+      <Row className="stat-row">
         <Stat label={t("dash.templates")} value={list.length} theme="primary" />
         <Stat label={t("dash.published")} value={published} theme="success" />
         <Stat label={t("dash.drafts")} value={list.length - published} theme="warning" />
@@ -63,12 +63,12 @@ const Dashboard = () => {
           >
             <ul className="list-unstyled m-0">
               {recent.map(tpl => (
-                <li key={tpl._id} className="d-flex align-items-center py-2 border-bottom">
+                <li key={tpl._id} className="recent-item">
                   <Link to={`/admin/CreateTemplate?id=${tpl._id}`}>{tpl.title}</Link>
-                  <Badge theme={tpl.published ? "success" : "warning"} className="ml-3">
+                  <Badge theme={tpl.published ? "success" : "warning"}>
                     {tpl.published ? t("common.published") : t("common.draft")}
                   </Badge>
-                  <small className="text-muted ml-auto">{formatDate(tpl.createdAt)}</small>
+                  <small className="text-muted recent-item__date">{formatDate(tpl.createdAt)}</small>
                 </li>
               ))}
             </ul>
