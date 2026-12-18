@@ -8,7 +8,7 @@ import * as actions from "../actions/template";
 import { formatDate } from "../utils/templates";
 
 const Stat = ({ label, value, theme }) => (
-  <Col lg="4" sm="6" className="mb-4">
+  <Col md="4" sm="6" className="mb-4">
     <Card small className="stats-card">
       <CardBody className="text-center py-4">
         <span className="text-uppercase text-muted d-block mb-1" style={{ fontSize: 12 }}>

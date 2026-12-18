@@ -1,7 +1,7 @@
 const express = require('express')
 const bcrypt = require('bcryptjs')
 const { User, ROLES } = require('../models/user')
-const { sign, requireAuth } = require('../middleware/auth')
+const { sign, requireAuth, requireRole } = require('../middleware/auth')
 
 const router = express.Router()
 
@@ -30,6 +30,11 @@ router.post('/login', async (req, res, next) => {
         }
         res.send({ token: sign(user), user: { id: user._id, username: user.username, role: user.role } })
     } catch (e) { next(e) }
+})
+
+// Liste des utilisateurs (sans mot de passe) : admin uniquement
+router.get('/users', requireAuth, requireRole('admin'), async (req, res, next) => {
+    try { res.send(await User.find().select('username email role createdAt').sort('role username')) } catch (e) { next(e) }
 })
 
 router.get('/me', requireAuth, (req, res) => res.send({ user: req.user }))

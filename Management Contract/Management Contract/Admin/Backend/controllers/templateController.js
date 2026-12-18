@@ -34,7 +34,7 @@ router.get('/:id', checkId, (req, res) => {
 })
 
 router.post('/', (req, res) => {
-    new Template(pick(req.body)).save().then(doc => res.send(doc)).catch(fail(res))
+    new Template(pick(req.body)).save().then(doc => res.status(201).send(doc)).catch(fail(res))
 })
 
 router.put('/:id', checkId, (req, res) => {

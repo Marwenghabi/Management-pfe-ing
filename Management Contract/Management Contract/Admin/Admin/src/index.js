@@ -11,13 +11,16 @@ import "./assets/css/pe-icon-7-stroke.css";
 import "./styles/shards-dashboards.1.1.0.min.css";
 import "./assets/css/app.css";
 import AdminLayout from "layouts/Admin.jsx";
+import Login from "views/Login.jsx";
+import { isAdmin } from "./auth";
 import { store } from "./actions/store";
 
 ReactDOM.render(
   <Provider store={store}>
     <BrowserRouter>
       <Switch>
-        <Route path="/admin" render={props => <AdminLayout {...props} />} />
+        <Route path="/login" component={Login} />
+        <Route path="/admin" render={props => (isAdmin() ? <AdminLayout {...props} /> : <Redirect to="/login" />)} />
         <Redirect to="/admin/dashboard" />
       </Switch>
     </BrowserRouter>

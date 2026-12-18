@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { logout } from "../../../../api";
+import { logout, getUser } from "../../../../api";
 import {
   Dropdown,
   DropdownToggle,
@@ -37,7 +37,7 @@ export default class UserActions extends React.Component {
             src={require("./../../../../images/avatars/1.jpg")}
             alt="User Avatar"
           />{" "}
-          <span className="d-none d-md-inline-block">Fournisseur des services </span>
+          <span className="d-none d-md-inline-block">{(getUser() || {}).username}</span>
         </DropdownToggle>
         <Collapse tag={DropdownMenu} right small open={this.state.visible}>
           <DropdownItem tag={Link} to="Settings">

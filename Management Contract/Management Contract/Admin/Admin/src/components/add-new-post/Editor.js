@@ -22,7 +22,7 @@ const Editor = ({ title, content, onTitleChange, onContentChange, invalid }) => 
           className="add-new-post__editor mb-1"
           theme="snow"
           value={content}
-          onChange={onContentChange}
+          onChange={value => onContentChange(value)}
         />
       </Form>
     </CardBody>

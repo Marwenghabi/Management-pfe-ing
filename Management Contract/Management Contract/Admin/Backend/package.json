@@ -7,6 +7,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js",
     "seed": "node seed.js",
+    "test:scenario": "node tests/scenario.js",
     "dev": "nodemon index.js"
   },
   "author": "",

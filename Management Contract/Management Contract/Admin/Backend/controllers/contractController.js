@@ -22,7 +22,7 @@ const TRANSITIONS = {
 
 function visibleFilter(user) {
     if (user.role === 'client') return { client: user.id }
-    if (user.role === 'fournisseur') return { provider: user.id }
+    if (user.role === 'fournisseur') return { provider: user.id, status: { $ne: 'draft' } } // jamais les brouillons du client
     if (user.role === 'legal') return { status: { $in: ['pending_legal', 'signed', 'rejected', 'disputed'] } }
     return {}
 }

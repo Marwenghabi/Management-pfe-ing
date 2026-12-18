@@ -31,7 +31,8 @@ const TableList = () => {
           <Col>
             <Card small className="mb-4">
               <CardBody className="p-0 pb-3">
-                <table className="table mb-0">
+                <div className="table-responsive-wrap">
+                <table className="table mb-0 responsive-table">
                   <thead className="bg-light">
                     <tr>
                       <th className="border-0">#</th>
@@ -45,15 +46,15 @@ const TableList = () => {
                   <tbody>
                     {list.map((t, i) => (
                       <tr key={t._id}>
-                        <td>{i + 1}</td>
-                        <td>{t.title}</td>
-                        <td>{t.category || "General"}</td>
-                        <td>
+                        <td data-label="#">{i + 1}</td>
+                        <td data-label="Title"><strong>{t.title}</strong></td>
+                        <td data-label="Category">{t.category || "General"}</td>
+                        <td data-label="Status">
                           <Badge theme={t.published ? "success" : "warning"}>
                             {t.published ? "Published" : "Draft"}
                           </Badge>
                         </td>
-                        <td>{formatDate(t.createdAt)}</td>
+                        <td data-label="Created">{formatDate(t.createdAt)}</td>
                         <td className="text-right">
                           <Link to={`/admin/CreateTemplate?id=${t._id}`}>Edit</Link>
                         </td>
@@ -61,6 +62,7 @@ const TableList = () => {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </CardBody>
             </Card>
           </Col>

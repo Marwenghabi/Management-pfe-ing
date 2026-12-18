@@ -1,8 +1,10 @@
 import React, { Component } from "react";
-import { Nav, NavDropdown, MenuItem } from "react-bootstrap";
+import { Nav, NavDropdown, MenuItem, NavItem } from "react-bootstrap";
+import { getUser, logout } from "../../auth";
 
 class AdminNavbarLinks extends Component {
   render() {
+    const user = getUser();
     const notification = (
       <div>
         <i className="fa fa-globe" />
@@ -23,6 +25,11 @@ class AdminNavbarLinks extends Component {
               No new notifications
             </MenuItem>
           </NavDropdown>
+        </Nav>
+        <Nav pullRight>
+          <NavItem eventKey={3} href="/login" onClick={logout}>
+            <i className="fa fa-sign-out" /> Logout{user ? " (" + user.username + ")" : ""}
+          </NavItem>
         </Nav>
       </div>
     );

@@ -7,3 +7,25 @@
 .navbar-brand-text { font-weight: 600; font-size: 18px; }
 .page-header .btn { white-space: nowrap; }
 .table td, .table th { vertical-align: middle; }
+
+/* Connexion admin */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem 1rem; background: linear-gradient(135deg, #e3f4f1 0%, #fff 60%, #f4f6fb 100%); }
+.auth-card { width: 100%; max-width: 400px; background: #fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(31, 42, 68, .12); padding: 2rem 1.75rem; border-top: 5px solid #0b7285; }
+.auth-title { text-align: center; font-weight: 700; margin: 0 0 .25rem; }
+.auth-card .form-control { min-height: 44px; font-size: 16px; }
+
+/* Tables : défilement horizontal + cartes empilées sur téléphone */
+.table-responsive-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.responsive-table th { text-transform: uppercase; font-size: .72rem; letter-spacing: .06em; white-space: nowrap; }
+.card { border-radius: 12px; }
+@media (max-width: 575.98px) {
+  .responsive-table thead { display: none; }
+  .responsive-table, .responsive-table tbody, .responsive-table tr, .responsive-table td { display: block; width: 100%; }
+  .responsive-table tr { padding: .9rem 1rem; border-bottom: 1px solid #edf0f7; }
+  .responsive-table td { border: 0 !important; padding: .2rem 0 !important; display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+  .responsive-table td::before { content: attr(data-label); color: #6b7694; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; text-align: left; flex-shrink: 0; }
+  .responsive-table td.empty { justify-content: center; text-align: center; }
+  .responsive-table td.empty::before { content: none; }
+  .page-header .btn { width: 100%; margin-top: .5rem; }
+  .navbar-brand-text { font-size: 16px; }
+}
