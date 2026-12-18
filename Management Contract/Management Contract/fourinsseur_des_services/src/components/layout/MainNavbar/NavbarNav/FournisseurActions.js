@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { logout, getUser } from "../../../../api";
+import { t } from "../../../../i18n";
 import {
   Dropdown,
   DropdownToggle,
@@ -40,13 +41,13 @@ export default class UserActions extends React.Component {
           <span className="d-none d-md-inline-block">{(getUser() || {}).username}</span>
         </DropdownToggle>
         <Collapse tag={DropdownMenu} right small open={this.state.visible}>
-          <DropdownItem tag={Link} to="Settings">
-            <i className="material-icons">&#xE7FD;</i> Profile
+          <DropdownItem tag={Link} to="/Settings">
+            <i className="material-icons">&#xE7FD;</i> {t("nav.profile")}
           </DropdownItem>
           
           <DropdownItem divider />
           <DropdownItem tag={Link} to="/login" onClick={logout} className="text-danger">
-            <i className="material-icons text-danger">&#xE879;</i> Logout
+            <i className="material-icons text-danger">&#xE879;</i> {t("nav.logout")}
           </DropdownItem>
         </Collapse>
       </NavItem>

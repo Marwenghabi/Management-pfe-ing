@@ -8,6 +8,7 @@ import Sidebar from "components/Sidebar/Sidebar";
 import { style } from "variables/Variables.jsx";
 import routes from "routes.js";
 import image from "assets/img/vert-.jpg";
+import { t } from "../i18n";
 
 class Admin extends Component {
   constructor(props) {
@@ -27,7 +28,7 @@ class Admin extends Component {
       title: <span data-notify="icon" className="pe-7s-gift" />,
       message: (
         <div>
-          Welcome to <b>Management Contract</b> - Admin Part
+          {t("welcome.pre")} <b>Management Contract</b> {t("welcome.post")}
         </div>
       ),
       level: "success",
@@ -61,7 +62,7 @@ class Admin extends Component {
     const current = routes.find(
       route => pathname.indexOf((route.layout + route.path).toLowerCase()) !== -1
     );
-    return current ? current.name : "Management Contract";
+    return current ? (current.nameKey ? t(current.nameKey) : current.name) : "Management Contract";
   };
 
   componentDidMount() {

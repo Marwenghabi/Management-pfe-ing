@@ -1,15 +1,16 @@
 import React from "react";
 import { Col, Card, CardBody, CardFooter, Badge } from "shards-react";
-import { excerpt, formatDate } from "../../utils/templates";
+import { excerpt, formatDate, categoryLabel } from "../../utils/templates";
+import { t } from "../../i18n";
 
 const TemplateCard = ({ template, actions }) => (
   <Col lg="4" md="6" className="mb-4">
     <Card small className="card-post template-card h-100">
       <CardBody>
         <div className="d-flex justify-content-between align-items-start mb-2">
-          <Badge theme="light">{template.category || "General"}</Badge>
+          <Badge theme="light">{categoryLabel(template.category || "General")}</Badge>
           <Badge theme={template.published ? "success" : "warning"}>
-            {template.published ? "Published" : "Draft"}
+            {template.published ? t("common.published") : t("common.draft")}
           </Badge>
         </div>
         <h5 className="card-title">{template.title}</h5>

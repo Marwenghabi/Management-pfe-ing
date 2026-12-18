@@ -5,7 +5,8 @@ import { Container, Row, Col, Card, CardBody, Badge } from "shards-react";
 import PageTitle from "../components/common/PageTitle";
 import TemplateState from "../components/common/TemplateState";
 import * as actions from "../actions/template";
-import { formatDate } from "../utils/templates";
+import { formatDate, categoryLabel } from "../utils/templates";
+import { t } from "../i18n";
 
 const TableList = () => {
   const dispatch = useDispatch();
@@ -18,7 +19,7 @@ const TableList = () => {
   return (
     <Container fluid className="main-content-container px-4 pb-4">
       <Row noGutters className="page-header py-4">
-        <PageTitle sm="6" title="Table List" subtitle="All templates" className="text-sm-left" />
+        <PageTitle sm="6" title={t("table.title")} subtitle={t("table.subtitle")} className="text-sm-left" />
       </Row>
 
       <TemplateState
@@ -36,27 +37,27 @@ const TableList = () => {
                   <thead className="bg-light">
                     <tr>
                       <th className="border-0">#</th>
-                      <th className="border-0">Title</th>
-                      <th className="border-0">Category</th>
-                      <th className="border-0">Status</th>
-                      <th className="border-0">Created</th>
+                      <th className="border-0">{t("table.colTitle")}</th>
+                      <th className="border-0">{t("table.colCategory")}</th>
+                      <th className="border-0">{t("table.colStatus")}</th>
+                      <th className="border-0">{t("table.colCreated")}</th>
                       <th className="border-0" />
                     </tr>
                   </thead>
                   <tbody>
-                    {list.map((t, i) => (
-                      <tr key={t._id}>
+                    {list.map((tpl, i) => (
+                      <tr key={tpl._id}>
                         <td data-label="#">{i + 1}</td>
-                        <td data-label="Title"><strong>{t.title}</strong></td>
-                        <td data-label="Category">{t.category || "General"}</td>
+                        <td data-label="Title"><strong>{tpl.title}</strong></td>
+                        <td data-label="Category">{categoryLabel(tpl.category || "General")}</td>
                         <td data-label="Status">
-                          <Badge theme={t.published ? "success" : "warning"}>
-                            {t.published ? "Published" : "Draft"}
+                          <Badge theme={tpl.published ? "success" : "warning"}>
+                            {tpl.published ? t("common.published") : t("common.draft")}
                           </Badge>
                         </td>
-                        <td data-label="Created">{formatDate(t.createdAt)}</td>
+                        <td data-label="Created">{formatDate(tpl.createdAt)}</td>
                         <td className="text-right">
-                          <Link to={`/admin/CreateTemplate?id=${t._id}`}>Edit</Link>
+                          <Link to={`/admin/CreateTemplate?id=${tpl._id}`}>{t("common.edit")}</Link>
                         </td>
                       </tr>
                     ))}

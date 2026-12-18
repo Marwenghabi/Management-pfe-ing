@@ -85,3 +85,19 @@ Tailles : 320, 375 (téléphone), 768 (tablette), 1024, 1440 (desktop). Dans le 
   les boutons sont pleine largeur et faciles à toucher, les champs ne déclenchent pas de zoom.
 - Tablette/desktop : tableaux complets, barre latérale visible.
 - Écran de connexion : carte centrée, lisible dès 320 px.
+
+## 5. Langues (FR / EN) et mode sombre
+
+Chaque application (Admin, client, fournisseur, legal) a, en haut à droite, un sélecteur **FR | EN** et un bouton
+soleil/lune. Sur l'écran de connexion, ils sont en haut à droite de la page.
+
+1. **Langue par défaut** : celle du navigateur (français si le navigateur est en français, sinon anglais).
+2. Cliquer sur **EN** puis **FR** : tous les textes changent (menu, titres, colonnes, boutons, statuts, messages d'erreur,
+   dates) sans se reconnecter. Aucun texte anglais ne doit rester en mode FR (hors données saisies par les utilisateurs).
+3. Provoquer des erreurs dans les deux langues : mauvais mot de passe, titre de contrat vide, connexion avec un compte d'un
+   autre rôle. Les messages doivent être traduits.
+4. **Mode sombre** : cliquer sur la lune. Fond, cartes, tableaux, formulaires, menus, badges de statut, éditeur de texte
+   (Admin) et écran de connexion doivent rester lisibles (texte clair sur fond sombre, badges visibles).
+5. **Mémorisation** : recharger la page. La langue choisie et le thème sont conservés (stockés par application dans le
+   navigateur). Sans choix préalable, le thème suit la préférence du système.
+6. Vérifier ces points aussi sur téléphone (375 px) : les boutons langue/thème restent accessibles et la page ne déborde pas.

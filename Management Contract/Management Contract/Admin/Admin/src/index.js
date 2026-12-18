@@ -14,16 +14,36 @@ import AdminLayout from "layouts/Admin.jsx";
 import Login from "views/Login.jsx";
 import { isAdmin } from "./auth";
 import { store } from "./actions/store";
+import { getLang, onLangChange } from "./i18n";
+import "./theme";
 
-ReactDOM.render(
-  <Provider store={store}>
-    <BrowserRouter>
-      <Switch>
-        <Route path="/login" component={Login} />
-        <Route path="/admin" render={props => (isAdmin() ? <AdminLayout {...props} /> : <Redirect to="/login" />)} />
-        <Redirect to="/admin/dashboard" />
-      </Switch>
-    </BrowserRouter>
-  </Provider>,
-  document.getElementById("root")
-);
+document.documentElement.setAttribute("data-role", "admin");
+
+// Le routeur est recréé (key) quand la langue change : tous les textes sont relus
+class Root extends React.Component {
+  state = { lang: getLang() };
+
+  componentDidMount() {
+    this.off = onLangChange(lang => this.setState({ lang }));
+  }
+
+  componentWillUnmount() {
+    this.off && this.off();
+  }
+
+  render() {
+    return (
+      <Provider store={store}>
+        <BrowserRouter key={this.state.lang}>
+          <Switch>
+            <Route path="/login" component={Login} />
+            <Route path="/admin" render={props => (isAdmin() ? <AdminLayout {...props} /> : <Redirect to="/login" />)} />
+            <Redirect to="/admin/dashboard" />
+          </Switch>
+        </BrowserRouter>
+      </Provider>
+    );
+  }
+}
+
+ReactDOM.render(<Root />, document.getElementById("root"));

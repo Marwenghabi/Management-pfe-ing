@@ -5,6 +5,7 @@ import { NavLink } from "react-router-dom";
 import AdminNavbarLinks from "../Navbars/AdminNavbarLinks.jsx";
 
 import logo from "assets/img/logo.png";
+import { t } from "../../i18n";
 
 class Sidebar extends Component {
   constructor(props) {
@@ -53,7 +54,7 @@ class Sidebar extends Component {
             </div>
           </NavLink>
           <NavLink to="/admin/dashboard" className="simple-text logo-normal">
-            Admin
+            {t("nav.admin")}
           </NavLink>
         </div>
         <div className="sidebar-wrapper">
@@ -72,7 +73,7 @@ class Sidebar extends Component {
                       activeClassName="active"
                     >
                       <i className={prop.icon} />
-                      <p>{prop.name}</p>
+                      <p>{prop.nameKey ? t(prop.nameKey) : prop.name}</p>
                     </NavLink>
                   </li>
                 );

@@ -1,6 +1,7 @@
 import React from "react";
 import ReactQuill from "react-quill";
 import { Card, CardBody, Form, FormInput } from "shards-react";
+import { t } from "../../i18n";
 
 import "react-quill/dist/quill.snow.css";
 import "../../assets/quill.css";
@@ -12,12 +13,12 @@ const Editor = ({ title, content, onTitleChange, onContentChange, invalid }) => 
         <FormInput
           size="lg"
           className="mb-3"
-          placeholder="Your Template Title"
+          placeholder={t("create.titlePh")}
           value={title}
           invalid={invalid}
           onChange={e => onTitleChange(e.target.value)}
         />
-        {invalid && <small className="text-danger d-block mb-2">A title is required.</small>}
+        {invalid && <small className="text-danger d-block mb-2">{t("create.titleRequired")}</small>}
         <ReactQuill
           className="add-new-post__editor mb-1"
           theme="snow"

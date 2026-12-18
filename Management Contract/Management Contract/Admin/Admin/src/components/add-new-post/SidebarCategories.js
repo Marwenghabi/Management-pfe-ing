@@ -12,8 +12,9 @@ import {
   FormRadio,
   FormInput
 } from "shards-react";
+import { t } from "../../i18n";
 
-const SidebarCategories = ({ title, categories, selected, onSelect, onAdd }) => {
+const SidebarCategories = ({ title, categories, selected, onSelect, onAdd, labelOf }) => {
   const [draft, setDraft] = useState("");
 
   const add = () => {
@@ -26,7 +27,7 @@ const SidebarCategories = ({ title, categories, selected, onSelect, onAdd }) => 
   return (
     <Card small className="mb-3">
       <CardHeader className="border-bottom">
-        <h6 className="m-0">{title}</h6>
+        <h6 className="m-0">{title || t("create.categories")}</h6>
       </CardHeader>
       <CardBody className="p-0">
         <ListGroup flush>
@@ -39,7 +40,7 @@ const SidebarCategories = ({ title, categories, selected, onSelect, onAdd }) => 
                 checked={selected === name}
                 onChange={() => onSelect(name)}
               >
-                {name}
+                {labelOf(name)}
               </FormRadio>
             ))}
           </ListGroupItem>
@@ -47,14 +48,14 @@ const SidebarCategories = ({ title, categories, selected, onSelect, onAdd }) => 
           <ListGroupItem className="d-flex px-3">
             <InputGroup className="ml-auto">
               <FormInput
-                placeholder="New category"
+                placeholder={t("create.newCategory")}
                 value={draft}
                 onChange={e => setDraft(e.target.value)}
                 onKeyDown={e => e.key === "Enter" && add()}
               />
               <InputGroupAddon type="append">
                 <Button theme="white" className="px-2" onClick={add}>
-                  Add
+                  {t("create.add")}
                 </Button>
               </InputGroupAddon>
             </InputGroup>
@@ -74,11 +75,12 @@ SidebarCategories.propTypes = {
 };
 
 SidebarCategories.defaultProps = {
-  title: "Categories",
+  title: "",
   categories: [],
   selected: "",
   onSelect: () => {},
-  onAdd: () => {}
+  onAdd: () => {},
+  labelOf: name => name
 };
 
 export default SidebarCategories;

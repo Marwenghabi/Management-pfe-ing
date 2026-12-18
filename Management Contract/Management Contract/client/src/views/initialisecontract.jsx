@@ -15,6 +15,7 @@ import {
 } from "shards-react";
 import PageTitle from "../components/common/PageTitle";
 import { api } from "../api";
+import { t } from "../i18n";
 
 class InitialiseContract extends React.Component {
   state = { title: "", description: "", provider: "", providers: [], error: "", saving: false };
@@ -32,7 +33,7 @@ class InitialiseContract extends React.Component {
   save = async e => {
     e.preventDefault();
     const { title, description, provider } = this.state;
-    if (!title.trim()) return this.setState({ error: "Title is required" });
+    if (!title.trim()) return this.setState({ error: t("new.titleRequired") });
     this.setState({ saving: true });
     try {
       await api("/Contract", { method: "POST", body: { title, description, provider: provider || undefined } });
@@ -47,24 +48,24 @@ class InitialiseContract extends React.Component {
     return (
       <Container fluid className="main-content-container px-4">
         <Row noGutters className="page-header py-4">
-          <PageTitle title="Contract" subtitle="Initialize" md="12" className="ml-sm-auto mr-sm-auto" />
+          <PageTitle title={t("new.pageTitle")} subtitle={t("new.pageSubtitle")} md="12" className="ml-sm-auto mr-sm-auto" />
         </Row>
         <Card small className="mb-4">
           <CardHeader className="border-bottom">
-            <h3>Initialize a contract</h3>
+            <h3>{t("new.heading")}</h3>
           </CardHeader>
           <ListGroup flush>
             <ListGroupItem className="p-3">
               <Form onSubmit={this.save}>
                 <Row form>
                   <Col md="8" className="form-group">
-                    <label htmlFor="title">Title</label>
-                    <FormInput id="title" name="title" value={title} onChange={this.onChange} placeholder="Contract title" />
+                    <label htmlFor="title">{t("new.title")}</label>
+                    <FormInput id="title" name="title" value={title} onChange={this.onChange} placeholder={t("new.titlePh")} />
                   </Col>
                   <Col md="4" className="form-group">
-                    <label htmlFor="provider">Service provider</label>
+                    <label htmlFor="provider">{t("new.provider")}</label>
                     <FormSelect id="provider" name="provider" value={provider} onChange={this.onChange}>
-                      <option value="">Choose...</option>
+                      <option value="">{t("new.choose")}</option>
                       {providers.map(p => (
                         <option key={p._id} value={p._id}>{p.username}</option>
                       ))}
@@ -73,12 +74,12 @@ class InitialiseContract extends React.Component {
                 </Row>
                 <Row form>
                   <Col md="12" className="form-group">
-                    <label htmlFor="description">Description</label>
+                    <label htmlFor="description">{t("new.description")}</label>
                     <FormTextarea id="description" name="description" rows="5" value={description} onChange={this.onChange} />
                   </Col>
                 </Row>
                 {error && <div className="text-danger mb-2" role="alert">{error}</div>}
-                <Button type="submit" theme="cyan" disabled={saving}>Save as draft</Button>
+                <Button type="submit" theme="cyan" disabled={saving}>{t("new.save")}</Button>
               </Form>
             </ListGroupItem>
           </ListGroup>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { t } from "../../../../i18n";
 import { NavItem, NavLink, Collapse, DropdownItem } from "shards-react";
 
 export default class Notifications extends React.Component {
@@ -35,10 +36,10 @@ export default class Notifications extends React.Component {
           className="dropdown-menu dropdown-menu-small"
         >
           <DropdownItem className="text-center text-muted">
-            No new notifications
+            {t("nav.noNotifications")}
           </DropdownItem>
           <DropdownItem tag={Link} to="/Notification" className="notification__all text-center">
-            View all Notifications
+            {t("nav.viewAllNotifications")}
           </DropdownItem>
         </Collapse>
       </NavItem>

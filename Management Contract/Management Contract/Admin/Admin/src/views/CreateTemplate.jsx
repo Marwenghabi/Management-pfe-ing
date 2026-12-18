@@ -6,7 +6,8 @@ import Editor from "../components/add-new-post/Editor";
 import SidebarActions from "../components/add-new-post/SidebarActions";
 import SidebarCategories from "../components/add-new-post/SidebarCategories";
 import * as actions from "../actions/template";
-import { DEFAULT_CATEGORIES } from "../utils/templates";
+import { DEFAULT_CATEGORIES, categoryLabel } from "../utils/templates";
+import { t } from "../i18n";
 
 const CreateTemplate = ({ location, history }) => {
   const dispatch = useDispatch();
@@ -72,8 +73,8 @@ const CreateTemplate = ({ location, history }) => {
       <Row noGutters className="page-header py-4">
         <PageTitle
           sm="6"
-          title={editId ? "Edit Template" : "Create Template"}
-          subtitle="Contract"
+          title={editId ? t("create.editTitle") : t("create.title")}
+          subtitle={t("create.subtitle")}
           className="text-sm-left"
         />
       </Row>
@@ -85,7 +86,7 @@ const CreateTemplate = ({ location, history }) => {
       )}
       {editId && loaded && !existing && (
         <Alert theme="warning" className="mb-3">
-          This template no longer exists.
+          {t("create.gone")}
         </Alert>
       )}
 
@@ -113,6 +114,7 @@ const CreateTemplate = ({ location, history }) => {
           />
           <SidebarCategories
             categories={categories}
+            labelOf={categoryLabel}
             selected={category}
             onSelect={setCategory}
             onAdd={name => {

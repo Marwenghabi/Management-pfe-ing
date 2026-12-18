@@ -3,6 +3,7 @@ import loginImg from "./logo.png";
 import "./style.scss";
 import { Button } from "shards-react";
 import { api, saveSession } from "../../api";
+import { t, tm } from "../../i18n";
 
 const ROLE = "legal";
 const HOME = "/Dashboard";
@@ -16,14 +17,14 @@ class Login extends React.Component {
   submit = async e => {
     e.preventDefault();
     const { username, password, mode } = this.state;
-    if (!username || !password) return this.setState({ error: "Username and password are required" });
+    if (!username || !password) return this.setState({ error: t("login.required") });
     this.setState({ loading: true, error: "" });
     try {
       const data = await api(mode === "login" ? "/auth/login" : "/auth/register", {
         method: "POST",
         body: mode === "login" ? { username, password } : { username, password, role: ROLE }
       });
-      if (data.user.role !== ROLE) throw new Error("This account is not a " + ROLE + " account");
+      if (data.user.role !== ROLE) throw new Error(t("login.wrongRole", { role: t("role." + ROLE) }));
       saveSession(data);
       this.props.history.push(HOME);
     } catch (err) {
@@ -35,30 +36,32 @@ class Login extends React.Component {
     const { username, password, mode, error, loading } = this.state;
     return (
       <form className="base-container" onSubmit={this.submit}>
-        <div className="header">{mode === "login" ? "Login" : "Register"} Legal entity</div>
+        <div className="header">
+          {mode === "login" ? t("login.title") : t("login.register")} - {t("role." + ROLE)}
+        </div>
         <div className="content">
           <div className="image">
-            <img src={loginImg} alt="Management Contract logo" />
+            <img src={loginImg} alt={t("login.logo")} />
           </div>
           <div className="form">
             <div className="form-group">
-              <label htmlFor="username">Username</label>
-              <input id="username" type="text" name="username" placeholder="username" value={username} onChange={this.onChange} autoComplete="username" />
+              <label htmlFor="username">{t("login.username")}</label>
+              <input id="username" type="text" name="username" placeholder={t("login.usernamePh")} value={username} onChange={this.onChange} autoComplete="username" />
             </div>
             <div className="form-group">
-              <label htmlFor="password">Password</label>
-              <input id="password" type="password" name="password" placeholder="password" value={password} onChange={this.onChange} autoComplete="current-password" />
+              <label htmlFor="password">{t("login.password")}</label>
+              <input id="password" type="password" name="password" placeholder={t("login.passwordPh")} value={password} onChange={this.onChange} autoComplete="current-password" />
             </div>
             {error && <div className="text-danger" role="alert">{error}</div>}
           </div>
         </div>
         <div className="footer">
           <Button type="submit" theme="success" disabled={loading}>
-            {loading ? "..." : mode === "login" ? "Login" : "Create account"}
+            {loading ? "..." : mode === "login" ? t("login.submit") : t("login.create")}
           </Button>
           {CAN_REGISTER && (
             <Button type="button" theme="link" onClick={() => this.setState({ mode: mode === "login" ? "register" : "login", error: "" })}>
-              {mode === "login" ? "No account? Register" : "Back to login"}
+              {mode === "login" ? t("login.noAccount") : t("login.back")}
             </Button>
           )}
         </div>

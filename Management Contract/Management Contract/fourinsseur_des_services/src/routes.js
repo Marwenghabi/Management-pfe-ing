@@ -15,7 +15,6 @@ import Settings from "./views/Settings.jsx";
 import Notification from "./views/Notification.jsx";
 import Dispute from "./views/Dispute.jsx";
 import Edit from "./views/Edit.jsx";
-import initialiseContract from "./views/initialiseContract";
 
 
 export default [
@@ -35,11 +34,6 @@ export default [
     path :"/Edit",
     layout : DefaultLayout,
     component: Edit
-  },
-  {
-    path: "/initialiseContract",
-    layout: DefaultLayout,
-    component: initialiseContract
   },
   {
     path: "/login",

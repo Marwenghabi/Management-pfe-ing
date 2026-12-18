@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import { Grid } from "react-bootstrap";
+import { t } from "../../i18n";
 
 class Footer extends Component {
   render() {
@@ -11,7 +12,7 @@ class Footer extends Component {
             <a href="http://www.3almadmoon.info" target="_blank" rel="noopener noreferrer">
               3almadmoon
             </a>
-            , official site 3almadmoon
+            {t("footer.site")}
           </p>
         </Grid>
       </footer>

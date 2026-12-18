@@ -1,4 +1,5 @@
 import api from "./api.js";
+import { t, tm } from "../i18n";
 
 export const ACTION_TYPES = {
   REQUEST: "TEMPLATE_REQUEST",
@@ -10,8 +11,7 @@ export const ACTION_TYPES = {
 };
 
 const errorMessage = err =>
-  (err.response && err.response.data && err.response.data.message) ||
-  "Impossible de joindre le serveur (http://localhost:4000).";
+  (err.response && err.response.data && tm(err.response.data.message)) || t("err.network");
 
 // Lance la requête, renvoie la promesse pour que l'appelant puisse enchaîner.
 const run = (dispatch, request, onData) => {
