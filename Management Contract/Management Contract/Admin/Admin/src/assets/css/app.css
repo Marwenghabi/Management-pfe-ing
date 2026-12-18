@@ -148,3 +148,25 @@
 .sidebar .prefs__btn:hover { background: rgba(255, 255, 255, .12); color: #fff; }
 .sidebar .prefs__btn.is-active { background: var(--accent); color: #fff; }
 .sidebar .prefs__lang, .sidebar .prefs__theme { border-color: rgba(255, 255, 255, .35); }
+
+/* ===== Page Paramètres ===== */
+.profile-card .card-body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.25rem; }
+.profile-card__avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 2.2rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+.profile-card__name { margin: 0 0 .5rem; font-weight: 700; word-break: break-word; }
+.profile-card__hint { margin: 1rem 0 0; font-size: 13px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 20px; border-bottom: 1px solid var(--border); }
+.setting-row:last-child { border-bottom: 0; }
+.setting-row__label { font-weight: 600; font-size: 15px; color: var(--text); }
+.setting-row__hint { font-size: 13px; color: var(--muted); margin-top: 2px; max-width: 420px; }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.segmented__btn { background: transparent; border: 0; padding: 9px 16px; min-height: 40px; font-weight: 600; font-size: 13px; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .2s, color .2s; }
+.segmented__btn + .segmented__btn { border-left: 1px solid var(--border); }
+.segmented__btn:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.segmented__btn.is-active { background: var(--accent); color: #fff; }
+.card-header small { display: block; margin-top: 2px; }
+@media (max-width: 575.98px) {
+  .setting-row { flex-direction: column; align-items: stretch; }
+  .segmented { width: 100%; }
+  .segmented__btn { flex: 1; justify-content: center; }
+  .setting-row .btn { width: 100%; }
+}
