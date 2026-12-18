@@ -7,6 +7,11 @@ export default function() {
       htmlAfter: ""
     },
     {
+      title: "New contract",
+      htmlBefore: '<i class="material-icons">note_add</i>',
+      to: "/initialiseContract"
+    },
+    {
       title: "Contract Manager ",
       htmlBefore: '<i class="material-icons">vertical_split</i>',
       to: "/ManagerContract"
@@ -31,7 +36,7 @@ export default function() {
     {
       title: "Settings",
        htmlBefore: '<i class="material-icons">settings</i>',
-      to: "Settings",
+      to: "/Settings",
     },
     
   ];

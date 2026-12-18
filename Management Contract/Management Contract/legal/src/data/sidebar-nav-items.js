@@ -14,7 +14,7 @@ export default function() {
     {
       title: "Settings",
       htmlBefore: '<i class="material-icons">settings</i>',
-      to: "Settings",
+      to: "/Settings",
     }
    ,
     

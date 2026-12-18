@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { logout } from "../../../../api";
 import {
   Dropdown,
   DropdownToggle,
@@ -44,7 +45,7 @@ export default class UserActions extends React.Component {
           </DropdownItem>
           
           <DropdownItem divider />
-          <DropdownItem tag={Link} to="/login" className="text-danger">
+          <DropdownItem tag={Link} to="/login" onClick={logout} className="text-danger">
             <i className="material-icons text-danger">&#xE879;</i> Logout
           </DropdownItem>
         </Collapse>
